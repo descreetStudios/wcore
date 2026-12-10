@@ -10,27 +10,24 @@
 #include <memory>
 #include <sstream>
 
-namespace
+struct DefaultLoggerGuard
 {
-	struct DefaultLoggerGuard
-	{
-		std::shared_ptr<spdlog::logger> previous{ spdlog::default_logger() };
+	std::shared_ptr<spdlog::logger> previous{ spdlog::default_logger() };
 
-		~DefaultLoggerGuard()
-		{
-			spdlog::set_default_logger(previous);
-		}
-	};
-
-	std::shared_ptr<spdlog::logger> make_test_logger(std::ostream& output)
+	~DefaultLoggerGuard()
 	{
-		auto sink = std::make_shared<spdlog::sinks::ostream_sink_mt>(output);
-		auto logger = std::make_shared<spdlog::logger>("wcore-test", sink);
-		logger->set_pattern("%v");
-		logger->set_level(spdlog::level::trace);
-		return logger;
+		spdlog::set_default_logger(previous);
 	}
-} // namespace
+};
+
+static std::shared_ptr<spdlog::logger> make_test_logger(std::ostream& output)
+{
+	auto sink = std::make_shared<spdlog::sinks::ostream_sink_mt>(output);
+	auto logger = std::make_shared<spdlog::logger>("wcore-test", sink);
+	logger->set_pattern("%v");
+	logger->set_level(spdlog::level::trace);
+	return logger;
+}
 
 TEST_CASE("log macros write through the default logger", "[log]")
 {

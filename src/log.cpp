@@ -12,50 +12,47 @@
 
 namespace wcore::log
 {
-	namespace
+	static spdlog::level::level_enum to_spdlog(Level level) noexcept
 	{
-		spdlog::level::level_enum to_spdlog(Level level) noexcept
+		switch (level)
 		{
-			switch (level)
-			{
-			case Level::Trace: return spdlog::level::trace;
-			case Level::Debug: return spdlog::level::debug;
-			case Level::Info: return spdlog::level::info;
-			case Level::Warn: return spdlog::level::warn;
-			case Level::Error: return spdlog::level::err;
-			case Level::Critical: return spdlog::level::critical;
-			case Level::Off: return spdlog::level::off;
-			default: return spdlog::level::info;
-			}
+		case Level::Trace: return spdlog::level::trace;
+		case Level::Debug: return spdlog::level::debug;
+		case Level::Info: return spdlog::level::info;
+		case Level::Warn: return spdlog::level::warn;
+		case Level::Error: return spdlog::level::err;
+		case Level::Critical: return spdlog::level::critical;
+		case Level::Off: return spdlog::level::off;
+		default: return spdlog::level::info;
+		}
+	}
+
+	static Level from_spdlog(spdlog::level::level_enum level) noexcept
+	{
+		switch (level)
+		{
+		case spdlog::level::trace: return Level::Trace;
+		case spdlog::level::debug: return Level::Debug;
+		case spdlog::level::info: return Level::Info;
+		case spdlog::level::warn: return Level::Warn;
+		case spdlog::level::err: return Level::Error;
+		case spdlog::level::critical: return Level::Critical;
+		case spdlog::level::off: return Level::Off;
+		default: return Level::Info;
+		}
+	}
+
+	static spdlog::sink_ptr make_file_sink(const Config& config)
+	{
+		if (config.rotate)
+		{
+			return std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
+				config.file, config.maxFileSize, config.maxFiles);
 		}
 
-		Level from_spdlog(spdlog::level::level_enum level) noexcept
-		{
-			switch (level)
-			{
-			case spdlog::level::trace: return Level::Trace;
-			case spdlog::level::debug: return Level::Debug;
-			case spdlog::level::info: return Level::Info;
-			case spdlog::level::warn: return Level::Warn;
-			case spdlog::level::err: return Level::Error;
-			case spdlog::level::critical: return Level::Critical;
-			case spdlog::level::off: return Level::Off;
-			default: return Level::Info;
-			}
-		}
-
-		spdlog::sink_ptr make_file_sink(const Config& config)
-		{
-			if (config.rotate)
-			{
-				return std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
-					config.file, config.maxFileSize, config.maxFiles);
-			}
-
-			return std::make_shared<spdlog::sinks::basic_file_sink_mt>(
-				config.file, config.truncate);
-		}
-	} // namespace
+		return std::make_shared<spdlog::sinks::basic_file_sink_mt>(
+			config.file, config.truncate);
+	}
 
 	bool init(const Config& config)
 	{

@@ -4,20 +4,17 @@
 
 #include <sstream>
 
-namespace
+static constexpr bool matches_macros(const wcore::Version& v)
 {
-	constexpr bool matches_macros(const wcore::Version& v)
-	{
-		return v.major == WCORE_VERSION_MAJOR
-			&& v.minor == WCORE_VERSION_MINOR
-			&& v.patch == WCORE_VERSION_PATCH;
-	}
+	return v.major == WCORE_VERSION_MAJOR
+		&& v.minor == WCORE_VERSION_MINOR
+		&& v.patch == WCORE_VERSION_PATCH;
+}
 
-	static_assert(matches_macros(wcore::CurrentVersion));
-	static_assert(wcore::CurrentVersion == wcore::Version{
-		WCORE_VERSION_MAJOR, WCORE_VERSION_MINOR, WCORE_VERSION_PATCH });
-	static_assert(wcore::CurrentVersionString == WCORE_VERSION_STRING);
-} // namespace
+static_assert(matches_macros(wcore::CurrentVersion));
+static_assert(wcore::CurrentVersion == wcore::Version{
+	WCORE_VERSION_MAJOR, WCORE_VERSION_MINOR, WCORE_VERSION_PATCH });
+static_assert(wcore::CurrentVersionString == WCORE_VERSION_STRING);
 
 TEST_CASE("version is available through macros", "[version]")
 {
