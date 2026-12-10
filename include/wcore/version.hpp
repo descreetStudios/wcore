@@ -26,10 +26,10 @@ namespace wcore
 	inline constexpr std::string_view CurrentVersionString{
 		WCORE_VERSION_STRING };
 
-	Version version() noexcept;
-	const char* version_str() noexcept;
-	std::string_view version_string() noexcept;
+	[[nodiscard]] Version version() noexcept;
+	[[nodiscard]] const char* version_str() noexcept;
+	[[nodiscard]] std::string_view version_string() noexcept;
 
-	std::string to_string(const Version& v);
+	[[nodiscard]] std::string to_string(const Version& v);
 	std::ostream& operator<<(std::ostream& os, const Version& v);
 } // namespace wcore

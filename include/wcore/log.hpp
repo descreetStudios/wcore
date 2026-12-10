@@ -35,7 +35,7 @@ namespace wcore::log
 
 	void flush() noexcept;
 	void set_level(Level level) noexcept;
-	Level level() noexcept;
+	[[nodiscard]] Level level() noexcept;
 
 	struct LogSilencer
 	{
