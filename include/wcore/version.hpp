@@ -23,7 +23,8 @@ namespace wcore
 		WCORE_VERSION_MINOR,
 		WCORE_VERSION_PATCH,
 	};
-	inline constexpr std::string_view CurrentVersionString{ WCORE_VERSION_STRING };
+	inline constexpr std::string_view CurrentVersionString{
+		WCORE_VERSION_STRING };
 
 	Version version() noexcept;
 	const char* version_str() noexcept;
