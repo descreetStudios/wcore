@@ -69,7 +69,7 @@ TEST_CASE("init configures a file logger", "[log]")
 	{
 		DefaultLoggerGuard guard;
 
-		REQUIRE(wcore::log::init(config));
+		REQUIRE(wcore::log::initialize(config));
 		WCORE_INFO("written to file");
 		wcore::log::flush();
 	}

@@ -30,7 +30,7 @@ namespace wcore::log
 		std::string pattern{ "[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] [%t] %v" };
 	};
 
-	bool init(const Config& config = {});
+	bool initialize(const Config& config = {});
 	void shutdown() noexcept;
 
 	void flush() noexcept;

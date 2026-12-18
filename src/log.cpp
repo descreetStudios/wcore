@@ -54,7 +54,7 @@ namespace wcore::log
 			config.file, config.truncate);
 	}
 
-	bool init(const Config& config)
+	bool initialize(const Config& config)
 	{
 		bool ok{ true };
 		std::vector<spdlog::sink_ptr> sinks;
